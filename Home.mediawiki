@@ -12,12 +12,12 @@ vi /etc/puppet/puppet.conf
 report=true setzen
 puppet agent --enable
 /etc/hosts ggf. anpassen siehe andere VM's
-puppet agent --server foreman.fritz.box --test --waitforcert 60
+puppet agent --server foreman.local --test --waitforcert 60
 </pre>
 dann auf dem puppetmaster (foreman) Zertifikat signieren:
 <pre>
 puppet cert --list
-puppet cert --sign vm-o01.fritz.box
+puppet cert --sign vm-o01.local
 service puppet start
 </pre>
 === Foreman WebGUI Passwort zurücksetzen: ===
