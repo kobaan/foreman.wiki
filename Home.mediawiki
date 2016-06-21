@@ -1,0 +1,27 @@
+Welcome to the foreman wiki!
+
+Teddy's foreman/puppet notes.
+
+=== Neue Hosts in Foreman aufnehmen: ===
+<pre>
+apt-get install puppet
+wget https://raw.githubusercontent.com/theforeman/puppet-foreman/2.2.3/files/external_node_v2.rb
+mv external_node_v2.rb /etc/puppet/node.rb
+chmod +x /etc/puppet/node.rb 
+vi /etc/puppet/puppet.conf
+report=true setzen
+puppet agent --enable
+/etc/hosts ggf. anpassen siehe andere VM's
+puppet agent --server foreman.fritz.box --test --waitforcert 60
+</pre>
+dann auf dem puppetmaster (foreman) Zertifikat signieren:
+<pre>
+puppet cert --list
+puppet cert --sign vm-o01.fritz.box
+service puppet start
+</pre>
+=== Foreman WebGUI Passwort zurücksetzen: ===
+<pre>foreman-rake permissions:reset</pre>
+
+=== Foreman CLI ===
+<pre>hammer -s http://localhost:3000 shell</pre>
